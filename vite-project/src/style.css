@@ -1,0 +1,194 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  text-align: center;
+  background: #4a90e2;
+  color: #fff;
+  padding: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/*Containers*/
+.task-form,
+.task-list {
+  width: 95%;
+  max-width: 900px;   
+  margin: 25px auto;
+}
+
+/* Task Form  */
+.task-form {
+  background: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 18px;
+}
+
+/* Enter Task Input + Button */
+#inp {
+  display: flex;
+  gap: 10px;
+}
+
+#inp input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #888;
+  font-size: 18px;
+}
+
+#inp button {
+  padding: 10px 15px;
+  background: #4a90e2;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+/* Priority & Category  */
+#btns {
+  display: flex;
+  gap: 10px;
+}
+
+#btns select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #888;
+  font-size: 17px;
+}
+
+/* Task List  */
+.task-list h1 {
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Task Rows */
+.task-list li {
+  width: 100%;         
+  box-sizing: border-box;
+  background: #fff;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+   
+  border-radius: 6px;
+  border-left: 6px solid #4a90e2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 19px;   
+  box-shadow: 0 1px 5px rgba(0,0,0,0.12);
+}
+
+.task-list li div:first-child {
+  flex: 1;
+}
+
+/* Completed Task */
+.task-list li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+  border-left-color: gray;
+}
+
+/* Buttons */
+.task-list button {
+  padding: 7px 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-left: 8px;
+}
+
+.task-list button:first-child {
+  background: #28a745;
+  color: white;
+}
+
+.task-list button:last-child {
+  background: #e74c3c;
+  color: white;
+}
+
+
+
+
+/* L-L-R */
+/* Auth Form Styling */
+.auth-form {
+  width: 300px;
+  margin: 80px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.auth-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid gray;
+}
+
+.auth-btn {
+  padding: 10px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Logout Button - Top Right */
+.logout-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: #e63946;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.auth-toggle {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.auth-toggle button {
+  background: none;
+  border: none;
+  color: #000;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.auth-toggle button:hover {
+  color: #4a90e2;
+}
