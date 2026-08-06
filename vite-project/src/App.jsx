@@ -8,52 +8,114 @@ import "./style.css";
 
 const App = () => {
   const [tasks, setTasks] = useState([]);
+  const [query, setQuery] = useState('');
   const [loggedIn, setLoggedIn] = useState(!!localStorage.getItem("token"));
   const [showRegister, setShowRegister] = useState(false);
+
+  const authHeaders = () => ({
+    Authorization: `Bearer ${localStorage.getItem("token")}`,
+  });
+
+  const fetchTasks = () => {
+    return axios
+      .get("http://localhost:5000/tasks", {
+        headers: authHeaders(),
+      })
+      .then((res) => setTasks(res.data))
+      .catch((error) => {
+        const status = error?.response?.status;
+
+        if (status === 401) {
+          localStorage.removeItem("token");
+          setLoggedIn(false);
+          return;
+        }
+
+        console.error("Fetch tasks error:", error);
+      });
+  };
 
   // Fetch
   useEffect(() => {
     if (loggedIn) {
-      axios
-        .get("http://localhost:5000/tasks", {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-        })
-        .then((res) => setTasks(res.data));
+      fetchTasks();
     }
   }, [loggedIn]);
 
   //  Add Task
   const addTask = (task) => {
-    axios
+    return axios
       .post("http://localhost:5000/tasks", task, {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        headers: authHeaders(),
       })
       .then((res) => {
-        setTasks([...tasks, res.data]);
+        setTasks((prevTasks) => [...prevTasks, res.data]);
+        return fetchTasks();
+      })
+      .catch((error) => {
+        const status = error?.response?.status;
+
+        if (status === 401) {
+          localStorage.removeItem("token");
+          setLoggedIn(false);
+          return;
+        }
+
+        const serverMessage = error?.response?.data?.error || error.message || "Failed to create task";
+        alert(serverMessage);
+        console.error("Create task error:", error);
       });
   };
 
   //  Update Task
   const updateTask = (updatedTask, index) => {
-    axios
+    return axios
       .put(`http://localhost:5000/tasks/${tasks[index]._id}`, updatedTask, {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        headers: authHeaders(),
       })
       .then((res) => {
         const newTasks = [...tasks];
         newTasks[index] = res.data;
         setTasks(newTasks);
+        return fetchTasks();
+      })
+      .catch((error) => {
+        const status = error?.response?.status;
+
+        if (status === 401) {
+          localStorage.removeItem("token");
+          setLoggedIn(false);
+          return;
+        }
+
+        const serverMessage = error?.response?.data?.error || error.message || "Failed to update task";
+        alert(serverMessage);
+        console.error("Update task error:", error);
       });
   };
 
   // Delete Task
   const deleteTask = (index) => {
-    axios
+    return axios
       .delete(`http://localhost:5000/tasks/${tasks[index]._id}`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        headers: authHeaders(),
       })
       .then(() => {
         setTasks(tasks.filter((_, i) => i !== index));
+        return fetchTasks();
+      })
+      .catch((error) => {
+        const status = error?.response?.status;
+
+        if (status === 401) {
+          localStorage.removeItem("token");
+          setLoggedIn(false);
+          return;
+        }
+
+        const serverMessage = error?.response?.data?.error || error.message || "Failed to delete task";
+        alert(serverMessage);
+        console.error("Delete task error:", error);
       });
   };
 
@@ -67,7 +129,11 @@ const App = () => {
     <div>
       <header>
         <h1>Real-time task tracker</h1>
-        {loggedIn && <button onClick={logout}>Logout</button>}
+        {loggedIn && (
+          <button className="logout-btn" onClick={logout}>
+            Logout
+          </button>
+        )}
       </header>
 
       {!loggedIn && !showRegister && <Login setLoggedIn={setLoggedIn} />}
@@ -87,8 +153,20 @@ const App = () => {
       {loggedIn && (
         <>
           <TaskForm addTask={addTask} />
+          <div className="search-container">
+            <input
+              className="search-input"
+              type="text"
+              placeholder="Search tasks..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+
           <TaskList
-            tasks={tasks}
+            tasks={tasks.filter((t) =>
+              t.text.toLowerCase().includes(query.toLowerCase())
+            )}
             updateTask={updateTask}
             deleteTask={deleteTask}
           />

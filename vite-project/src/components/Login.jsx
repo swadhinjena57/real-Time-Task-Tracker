@@ -21,7 +21,7 @@ const Login = ({ setLoggedIn }) => {
         const serverMessage = error?.response?.data?.error || error.message || "Login failed";
         alert(serverMessage);
         console.error("Login error details:", error);
-      });
+      })
   };
 
   return (
